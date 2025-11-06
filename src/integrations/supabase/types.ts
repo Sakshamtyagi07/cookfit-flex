@@ -14,16 +14,295 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      meal_plans: {
+        Row: {
+          calories: number
+          created_at: string | null
+          date: string
+          id: string
+          meal_type: string
+          recipe_id: string | null
+          recipe_name: string
+          user_id: string
+        }
+        Insert: {
+          calories: number
+          created_at?: string | null
+          date: string
+          id?: string
+          meal_type: string
+          recipe_id?: string | null
+          recipe_name: string
+          user_id: string
+        }
+        Update: {
+          calories?: number
+          created_at?: string | null
+          date?: string
+          id?: string
+          meal_type?: string
+          recipe_id?: string | null
+          recipe_name?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meal_plans_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      nutrition_logs: {
+        Row: {
+          calories: number
+          carbs: number
+          created_at: string | null
+          date: string
+          fat: number
+          id: string
+          protein: number
+          user_id: string
+        }
+        Insert: {
+          calories: number
+          carbs: number
+          created_at?: string | null
+          date: string
+          fat: number
+          id?: string
+          protein: number
+          user_id: string
+        }
+        Update: {
+          calories?: number
+          carbs?: number
+          created_at?: string | null
+          date?: string
+          fat?: number
+          id?: string
+          protein?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      pantry_items: {
+        Row: {
+          category: string
+          created_at: string | null
+          expires_at: string | null
+          id: string
+          name: string
+          quantity: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          category: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          name: string
+          quantity: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          name?: string
+          quantity?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          allergies: string[] | null
+          avatar_url: string | null
+          created_at: string | null
+          daily_calorie_goal: number | null
+          dietary_preference: string | null
+          email: string | null
+          fitness_goal: string | null
+          full_name: string | null
+          id: string
+          updated_at: string | null
+        }
+        Insert: {
+          allergies?: string[] | null
+          avatar_url?: string | null
+          created_at?: string | null
+          daily_calorie_goal?: number | null
+          dietary_preference?: string | null
+          email?: string | null
+          fitness_goal?: string | null
+          full_name?: string | null
+          id: string
+          updated_at?: string | null
+        }
+        Update: {
+          allergies?: string[] | null
+          avatar_url?: string | null
+          created_at?: string | null
+          daily_calorie_goal?: number | null
+          dietary_preference?: string | null
+          email?: string | null
+          fitness_goal?: string | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      recipes: {
+        Row: {
+          calories: number
+          created_at: string | null
+          description: string | null
+          difficulty: string
+          id: string
+          image_url: string | null
+          ingredients: Json
+          instructions: string[]
+          nutrition: Json
+          prep_time: number
+          rating: number | null
+          servings: number
+          tags: string[] | null
+          title: string
+          user_id: string | null
+        }
+        Insert: {
+          calories: number
+          created_at?: string | null
+          description?: string | null
+          difficulty: string
+          id?: string
+          image_url?: string | null
+          ingredients: Json
+          instructions: string[]
+          nutrition: Json
+          prep_time: number
+          rating?: number | null
+          servings: number
+          tags?: string[] | null
+          title: string
+          user_id?: string | null
+        }
+        Update: {
+          calories?: number
+          created_at?: string | null
+          description?: string | null
+          difficulty?: string
+          id?: string
+          image_url?: string | null
+          ingredients?: Json
+          instructions?: string[]
+          nutrition?: Json
+          prep_time?: number
+          rating?: number | null
+          servings?: number
+          tags?: string[] | null
+          title?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      saved_recipes: {
+        Row: {
+          created_at: string | null
+          id: string
+          recipe_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          recipe_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          recipe_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_recipes_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_badges: {
+        Row: {
+          badge_icon: string
+          badge_id: string
+          badge_name: string
+          earned_at: string | null
+          id: string
+          user_id: string
+        }
+        Insert: {
+          badge_icon: string
+          badge_id: string
+          badge_name: string
+          earned_at?: string | null
+          id?: string
+          user_id: string
+        }
+        Update: {
+          badge_icon?: string
+          badge_id?: string
+          badge_name?: string
+          earned_at?: string | null
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "user" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +429,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["user", "admin"],
+    },
   },
 } as const
