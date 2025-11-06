@@ -1,40 +1,119 @@
-# Welcome to your Lovable project
+# CookFit'nFlex - AI-Powered Meal Planning & Nutrition Tracking
 
-## Project info
+A modern web application for personalized meal planning, recipe discovery, pantry management, and nutrition tracking.
 
-**URL**: https://lovable.dev/projects/91b00bda-0835-401a-adfd-064be1b16d61
+## 🚀 Quick Start
 
-## How can I edit this code?
+### Prerequisites
 
-There are several ways of editing your application.
+- **Node.js** (version 20.12+ recommended)
+- **npm** or **yarn** package manager
+- **Supabase account** (optional, for database features)
 
-**Use Lovable**
+### Installation
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/91b00bda-0835-401a-adfd-064be1b16d61) and start prompting.
+1. **Clone the repository**
+   ```bash
+   git clone <YOUR_GIT_URL>
+   cd cookfit-flex-ai
+   ```
 
-Changes made via Lovable will be committed automatically to this repo.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-**Use your preferred IDE**
+3. **Set up environment variables** (Optional)
+   
+   Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env` and add your Supabase credentials:
+   ```
+   VITE_SUPABASE_URL=your_supabase_project_url
+   VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
+   ```
+   
+   > **Note**: The app will work without Supabase credentials, but database features will be disabled.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+4. **Start the development server**
+   ```bash
+   npm run dev
+   ```
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+   The app will be available at `http://localhost:8080`
 
-Follow these steps:
+5. **Build for production**
+   ```bash
+   npm run build
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+   The production build will be in the `dist` folder.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## 📋 Available Scripts
 
-# Step 3: Install the necessary dependencies.
-npm i
+- `npm run dev` - Start development server (port 8080)
+- `npm run build` - Build for production
+- `npm run build:dev` - Build in development mode
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+## 🛠️ Technologies Used
+
+- **Vite** - Build tool and dev server
+- **React 18** - UI framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **shadcn/ui** - UI component library
+- **React Router** - Routing
+- **Supabase** - Backend and database
+- **React Query** - Data fetching and caching
+- **Lucide React** - Icons
+
+## 📁 Project Structure
+
 ```
+cookfit-flex-ai/
+├── src/
+│   ├── components/     # React components
+│   │   ├── ui/        # shadcn/ui components
+│   │   └── Navbar.tsx # Navigation component
+│   ├── pages/         # Page components
+│   │   ├── Home.tsx
+│   │   ├── Recipes.tsx
+│   │   ├── Dashboard.tsx
+│   │   └── ...
+│   ├── integrations/  # External integrations
+│   │   └── supabase/  # Supabase client and types
+│   ├── lib/           # Utility functions
+│   └── hooks/         # Custom React hooks
+├── public/            # Static assets
+└── supabase/          # Supabase migrations
+```
+
+## 🔧 Troubleshooting
+
+### Port already in use
+If port 8080 is already in use, edit `vite.config.ts` and change the port number.
+
+### Build errors
+- Make sure all dependencies are installed: `npm install`
+- Clear node_modules and reinstall: `rm -rf node_modules package-lock.json && npm install`
+
+### TypeScript errors
+- Ensure `@types/node` is installed
+- Check that all imports are correct
+
+## 📝 Features
+
+- 🍳 **Recipe Discovery** - Browse and search recipes
+- 📅 **Meal Planning** - Plan your weekly meals
+- 🥘 **Pantry Management** - Track ingredients and expiration dates
+- 📊 **Nutrition Dashboard** - Track calories and macros
+- 🛒 **Grocery Lists** - Auto-generated shopping lists
+- 🏆 **Gamification** - Earn badges and track progress
 
 **Edit a file directly in GitHub**
 
